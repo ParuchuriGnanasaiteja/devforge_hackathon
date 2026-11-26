@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.nc
+*.nc4
+*.grib
+*.grib2
+*.zarr/
+*.log
+node_modules/
+dist/
+build/
+.DS_Store

@@ -1,0 +1,10 @@
+# ML, Data Pipeline, Evaluation & Inference Dependencies (MonsoonVerse-LocalResNet-v3)
+torch>=2.2
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+xarray>=2024.1
+netCDF4>=1.6
+scikit-learn>=1.4
+requests>=2.31
+pytest>=8.0
