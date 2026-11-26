@@ -113,16 +113,42 @@ class MonsoonPredictor:
     ) -> np.ndarray:
         """Run deterministic physical-unit autoregressive rollout [steps, 6, 32, 36]."""
         hist_phys = np.asarray(init_states, dtype=np.float32).copy()
+        if hist_phys.shape != (T_IN, NC, NLAT, NLON):
+            raise ValueError(
+                f"init_states must have shape {(T_IN, NC, NLAT, NLON)}, got {hist_phys.shape}"
+            )
+        if not np.isfinite(hist_phys).all():
+            raise ValueError("init_states contains NaN or Inf values")
+
+        if doy_sincos is None or isinstance(doy_sincos, (str, bytes)):
+            raise ValueError("doy_sincos must be a finite 2-element sequence [sin, cos]")
+        doy_arr = np.asarray(doy_sincos, dtype=np.float64)
+        if doy_arr.shape != (2,) or not np.isfinite(doy_arr).all():
+            raise ValueError(f"doy_sincos must be a finite 2-element vector [sin, cos], got shape {doy_arr.shape}")
+
+        if isinstance(steps, bool) or not isinstance(steps, (int, np.integer)):
+            raise ValueError(f"steps must be an integer between 1 and 14, got {type(steps).__name__}")
+        n_steps = int(steps)
+        if n_steps < 1 or n_steps > 14:
+            raise ValueError(f"steps must be between 1 and 14, got {n_steps}")
+
         if perturbation is not None:
-            hist_phys[-1] = hist_phys[-1] + np.asarray(perturbation, dtype=np.float32)
+            pert_arr = np.asarray(perturbation, dtype=np.float32)
+            if pert_arr.shape != (NC, NLAT, NLON):
+                raise ValueError(
+                    f"perturbation must have shape {(NC, NLAT, NLON)}, got {pert_arr.shape}"
+                )
+            if not np.isfinite(pert_arr).all():
+                raise ValueError("perturbation contains NaN or Inf values")
+            hist_phys[-1] = hist_phys[-1] + pert_arr
 
         hist_norm = self._normalize_phys(hist_phys)
         hist_t = torch.from_numpy(hist_norm[None])  # [1, 3, 6, 32, 36]
 
-        s_val, c_val = float(doy_sincos[0]), float(doy_sincos[1])
+        s_val, c_val = float(doy_arr[0]), float(doy_arr[1])
         preds_norm = []
 
-        for _ in range(int(steps)):
+        for _ in range(n_steps):
             doy_t = torch.tensor([[s_val, c_val]], dtype=torch.float32)
             nxt = self.model(hist_t, self.static_t, doy_t, self.coord_t)  # [1, 6, 32, 36]
             # Enforce physical validity bounds smoothly in normalized space
