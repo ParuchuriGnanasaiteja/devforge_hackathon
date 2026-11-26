@@ -1,0 +1,380 @@
+{
+  "leads": {
+    "day_1": {
+      "channels": {
+        "t2m": {
+          "var_ratio_mean": 1.0068258047103882,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.9923868775367737,
+          "gradient_mae": 0.1800704300403595
+        },
+        "tp": {
+          "var_ratio_mean": 0.8205501437187195,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.6815005540847778,
+          "gradient_mae": 0.8037380576133728
+        },
+        "u10": {
+          "var_ratio_mean": 0.9224936366081238,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.8791115283966064,
+          "gradient_mae": 0.16988922655582428
+        },
+        "v10": {
+          "var_ratio_mean": 0.8929610848426819,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.8474913239479065,
+          "gradient_mae": 0.1613035798072815
+        },
+        "msl": {
+          "var_ratio_mean": 0.991189181804657,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.9613516330718994,
+          "gradient_mae": 16.54313087463379
+        },
+        "tcwv": {
+          "var_ratio_mean": 0.9556004405021667,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.9249558448791504,
+          "gradient_mae": 0.5692906975746155
+        }
+      },
+      "anti_blur_pts_if_scored_here": 10.0
+    },
+    "day_4": {
+      "channels": {
+        "t2m": {
+          "var_ratio_mean": 1.0006513595581055,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.9675744771957397,
+          "gradient_mae": 0.2663698196411133
+        },
+        "tp": {
+          "var_ratio_mean": 0.6934120655059814,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.49664121866226196,
+          "gradient_mae": 1.023003101348877
+        },
+        "u10": {
+          "var_ratio_mean": 0.8260116577148438,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.7272440791130066,
+          "gradient_mae": 0.2340959906578064
+        },
+        "v10": {
+          "var_ratio_mean": 0.7913727164268494,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.686773419380188,
+          "gradient_mae": 0.22169527411460876
+        },
+        "msl": {
+          "var_ratio_mean": 0.9164988994598389,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.8961516618728638,
+          "gradient_mae": 25.15058135986328
+        },
+        "tcwv": {
+          "var_ratio_mean": 0.8950029611587524,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.8262903094291687,
+          "gradient_mae": 0.7780877947807312
+        }
+      },
+      "anti_blur_pts_if_scored_here": 10.0
+    },
+    "day_8": {
+      "channels": {
+        "t2m": {
+          "var_ratio_mean": 0.9989712834358215,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.9520576000213623,
+          "gradient_mae": 0.2894608974456787
+        },
+        "tp": {
+          "var_ratio_mean": 0.7230206727981567,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.46836093068122864,
+          "gradient_mae": 1.0562762022018433
+        },
+        "u10": {
+          "var_ratio_mean": 0.809817373752594,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.6655306816101074,
+          "gradient_mae": 0.251484215259552
+        },
+        "v10": {
+          "var_ratio_mean": 0.8005386590957642,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.6368085741996765,
+          "gradient_mae": 0.23483580350875854
+        },
+        "msl": {
+          "var_ratio_mean": 0.9145942330360413,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.8743959069252014,
+          "gradient_mae": 27.191944122314453
+        },
+        "tcwv": {
+          "var_ratio_mean": 0.8816990852355957,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.802314043045044,
+          "gradient_mae": 0.8184882998466492
+        }
+      },
+      "anti_blur_pts_if_scored_here": 10.0
+    },
+    "day_14": {
+      "channels": {
+        "t2m": {
+          "var_ratio_mean": 0.9929651618003845,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.9406225085258484,
+          "gradient_mae": 0.3167041838169098
+        },
+        "tp": {
+          "var_ratio_mean": 0.7165910005569458,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.4551684260368347,
+          "gradient_mae": 1.0667341947555542
+        },
+        "u10": {
+          "var_ratio_mean": 0.7856044173240662,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.6404402852058411,
+          "gradient_mae": 0.2609378397464752
+        },
+        "v10": {
+          "var_ratio_mean": 0.7906379103660583,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.6134325861930847,
+          "gradient_mae": 0.2412431687116623
+        },
+        "msl": {
+          "var_ratio_mean": 0.9114328622817993,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.8674792647361755,
+          "gradient_mae": 28.7259521484375
+        },
+        "tcwv": {
+          "var_ratio_mean": 0.8800568580627441,
+          "var_ratio_within_official_band": true,
+          "gradient_mag_ratio": 0.8040353655815125,
+          "gradient_mae": 0.8500608801841736
+        }
+      },
+      "anti_blur_pts_if_scored_here": 10.0
+    }
+  },
+  "hotspot_error_maps_day8": {
+    "t2m": {
+      "domain_mean_cell_rmse": 1.6845295429229736,
+      "top_5_worst_cells": [
+        {
+          "lat": 37.5,
+          "lon": 65.5,
+          "land": true,
+          "rmse_day8": 4.3519
+        },
+        {
+          "lat": 37.5,
+          "lon": 66.5,
+          "land": true,
+          "rmse_day8": 3.9766
+        },
+        {
+          "lat": 36.5,
+          "lon": 65.5,
+          "land": true,
+          "rmse_day8": 3.7185
+        },
+        {
+          "lat": 37.5,
+          "lon": 81.5,
+          "land": true,
+          "rmse_day8": 3.646
+        },
+        {
+          "lat": 37.5,
+          "lon": 67.5,
+          "land": true,
+          "rmse_day8": 3.5862
+        }
+      ]
+    },
+    "tp": {
+      "domain_mean_cell_rmse": 5.972334861755371,
+      "top_5_worst_cells": [
+        {
+          "lat": 17.5,
+          "lon": 86.5,
+          "land": false,
+          "rmse_day8": 15.255
+        },
+        {
+          "lat": 18.5,
+          "lon": 86.5,
+          "land": false,
+          "rmse_day8": 14.165
+        },
+        {
+          "lat": 16.5,
+          "lon": 86.5,
+          "land": false,
+          "rmse_day8": 13.7943
+        },
+        {
+          "lat": 14.5,
+          "lon": 72.5,
+          "land": false,
+          "rmse_day8": 13.1924
+        },
+        {
+          "lat": 17.5,
+          "lon": 87.5,
+          "land": false,
+          "rmse_day8": 13.132
+        }
+      ]
+    },
+    "u10": {
+      "domain_mean_cell_rmse": 1.4549342393875122,
+      "top_5_worst_cells": [
+        {
+          "lat": 6.5,
+          "lon": 97.5,
+          "land": false,
+          "rmse_day8": 2.9448
+        },
+        {
+          "lat": 23.5,
+          "lon": 65.5,
+          "land": false,
+          "rmse_day8": 2.9145
+        },
+        {
+          "lat": 6.5,
+          "lon": 96.5,
+          "land": false,
+          "rmse_day8": 2.9065
+        },
+        {
+          "lat": 23.5,
+          "lon": 66.5,
+          "land": false,
+          "rmse_day8": 2.898
+        },
+        {
+          "lat": 7.5,
+          "lon": 97.5,
+          "land": false,
+          "rmse_day8": 2.8803
+        }
+      ]
+    },
+    "v10": {
+      "domain_mean_cell_rmse": 1.2868579626083374,
+      "top_5_worst_cells": [
+        {
+          "lat": 19.5,
+          "lon": 90.5,
+          "land": false,
+          "rmse_day8": 2.6305
+        },
+        {
+          "lat": 19.5,
+          "lon": 91.5,
+          "land": false,
+          "rmse_day8": 2.6289
+        },
+        {
+          "lat": 18.5,
+          "lon": 91.5,
+          "land": false,
+          "rmse_day8": 2.6158
+        },
+        {
+          "lat": 18.5,
+          "lon": 90.5,
+          "land": false,
+          "rmse_day8": 2.6124
+        },
+        {
+          "lat": 17.5,
+          "lon": 91.5,
+          "land": false,
+          "rmse_day8": 2.5602
+        }
+      ]
+    },
+    "msl": {
+      "domain_mean_cell_rmse": 259.5865173339844,
+      "top_5_worst_cells": [
+        {
+          "lat": 37.5,
+          "lon": 81.5,
+          "land": true,
+          "rmse_day8": 635.2284
+        },
+        {
+          "lat": 37.5,
+          "lon": 80.5,
+          "land": true,
+          "rmse_day8": 628.5514
+        },
+        {
+          "lat": 37.5,
+          "lon": 82.5,
+          "land": true,
+          "rmse_day8": 624.1207
+        },
+        {
+          "lat": 37.5,
+          "lon": 94.5,
+          "land": true,
+          "rmse_day8": 606.9685
+        },
+        {
+          "lat": 37.5,
+          "lon": 79.5,
+          "land": true,
+          "rmse_day8": 605.6973
+        }
+      ]
+    },
+    "tcwv": {
+      "domain_mean_cell_rmse": 5.793697834014893,
+      "top_5_worst_cells": [
+        {
+          "lat": 17.5,
+          "lon": 71.5,
+          "land": false,
+          "rmse_day8": 8.7558
+        },
+        {
+          "lat": 16.5,
+          "lon": 70.5,
+          "land": false,
+          "rmse_day8": 8.7263
+        },
+        {
+          "lat": 16.5,
+          "lon": 69.5,
+          "land": false,
+          "rmse_day8": 8.7249
+        },
+        {
+          "lat": 17.5,
+          "lon": 70.5,
+          "land": false,
+          "rmse_day8": 8.7189
+        },
+        {
+          "lat": 18.5,
+          "lon": 71.5,
+          "land": false,
+          "rmse_day8": 8.7061
+        }
+      ]
+    }
+  }
+}
