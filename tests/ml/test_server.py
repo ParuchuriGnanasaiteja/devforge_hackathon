@@ -179,7 +179,7 @@ def test_local_cors_preflight_allowed_without_altering_contract() -> None:
             "http://127.0.0.1:5173",
             "http://localhost:5174",
             "http://127.0.0.1:5174",
-            "https://monsoonverse-preview.vercel.app",
+            "https://monsoonverse.vercel.app",
         ):
             for endpoint in (HEALTH_ENDPOINT, SIMULATE_ENDPOINT):
                 res = client.options(
@@ -188,10 +188,12 @@ def test_local_cors_preflight_allowed_without_altering_contract() -> None:
                         "Origin": origin,
                         "Access-Control-Request-Method": "POST",
                         "Access-Control-Request-Headers": "Content-Type",
+                        "Access-Control-Request-Private-Network": "true",
                     },
                 )
                 assert res.status_code == 200
                 assert res.headers.get("access-control-allow-origin") == origin
+                assert res.headers.get("access-control-allow-private-network") == "true"
 
         blocked = client.options(
             SIMULATE_ENDPOINT,
@@ -199,6 +201,8 @@ def test_local_cors_preflight_allowed_without_altering_contract() -> None:
                 "Origin": "https://example.com",
                 "Access-Control-Request-Method": "POST",
                 "Access-Control-Request-Headers": "Content-Type",
+                "Access-Control-Request-Private-Network": "true",
             },
         )
         assert blocked.status_code == 400
+        assert "access-control-allow-origin" not in blocked.headers

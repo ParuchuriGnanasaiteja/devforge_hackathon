@@ -59,6 +59,7 @@ function computeIndiaTerritoryMean(grid2d, indiaMask) {
 
 export default function OverviewPage({
   apiBaseUrl,
+  health,
   climateInput,
   onSetClimateInput,
   steps,
@@ -167,6 +168,38 @@ export default function OverviewPage({
     }
   };
 
+  const isHttpsToLocal =
+    typeof window !== "undefined" &&
+    window.location?.protocol === "https:" &&
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(apiBaseUrl || "");
+
+  const backendDiagnostic =
+    health?.status === "error"
+      ? `${health.error || `Cannot reach FastAPI backend at ${apiBaseUrl}.`} ${
+          isHttpsToLocal
+            ? "Hosted HTTPS UI targeting localhost:8000 — start the updated serve.py (with PNA + Vercel CORS headers) locally on port 8000, or configure a public backend URL in Topbar settings."
+            : `Verify serve.py is running at ${apiBaseUrl} or update the backend URL in Topbar settings.`
+        }`
+      : null;
+
+  const backendDiagnosticBanner = backendDiagnostic ? (
+    <ErrorState
+      title={`Backend Unreachable (${apiBaseUrl})`}
+      message={backendDiagnostic}
+      action={
+        onRefreshHealth && (
+          <button
+            type="button"
+            onClick={onRefreshHealth}
+            className="rounded-lg border border-rose-400/40 bg-rose-900/50 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-800/60 transition-colors"
+          >
+            Retry /health
+          </button>
+        )
+      }
+    />
+  ) : null;
+
   const emptyOverlay = !activeFrame ? (
     <div className="pointer-events-auto absolute bottom-10 left-3 right-3 sm:right-auto sm:max-w-lg z-[520] rounded-xl border border-cyan-500/35 bg-navy-950/92 p-3.5 shadow-2xl shadow-black/80 backdrop-blur-md space-y-2.5">
       <div>
@@ -213,6 +246,7 @@ export default function OverviewPage({
 
   return (
     <div className="space-y-4">
+      {backendDiagnosticBanner}
       {/* MAIN COMMAND DECK: LEFT/CENTER HERO INDIA MAP (67%) + RIGHT TELEMETRY PANEL (33%) */}
       <div className="grid gap-4 xl:grid-cols-12 items-start">
         {/* LEFT / CENTER: Hero Interactive India Geospatial Map */}

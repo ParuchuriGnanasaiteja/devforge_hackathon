@@ -115,6 +115,7 @@ def create_app(artifacts_dir: str | Path | None = None) -> FastAPI:
         allow_credentials=False,
         allow_methods=["POST", "OPTIONS"],
         allow_headers=["Content-Type"],
+        allow_private_network=True,
     )
     application.state.predictor = None
     application.state.load_error = None

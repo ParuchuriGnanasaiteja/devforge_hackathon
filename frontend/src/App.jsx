@@ -112,6 +112,7 @@ export default function App() {
       {activePage === "overview" && (
         <OverviewPage
           apiBaseUrl={apiBaseUrl}
+          health={health}
           climateInput={climateInput}
           onSetClimateInput={handleSetClimateInput}
           steps={steps}
