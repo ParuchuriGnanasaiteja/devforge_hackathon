@@ -111,7 +111,7 @@ def create_app(artifacts_dir: str | Path | None = None) -> FastAPI:
             "http://localhost:3000",
             "http://127.0.0.1:3000",
         ],
-        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://[a-zA-Z0-9-]+\.vercel\.app$",
         allow_credentials=False,
         allow_methods=["POST", "OPTIONS"],
         allow_headers=["Content-Type"],

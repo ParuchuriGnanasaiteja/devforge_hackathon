@@ -179,6 +179,7 @@ def test_local_cors_preflight_allowed_without_altering_contract() -> None:
             "http://127.0.0.1:5173",
             "http://localhost:5174",
             "http://127.0.0.1:5174",
+            "https://monsoonverse-preview.vercel.app",
         ):
             for endpoint in (HEALTH_ENDPOINT, SIMULATE_ENDPOINT):
                 res = client.options(
