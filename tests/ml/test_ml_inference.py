@@ -53,11 +53,11 @@ def test_required_artifacts_present_and_valid() -> None:
     assert np.isfinite(static).all()
 
 
-def test_v3_checkpoint_loads_and_matches_architecture() -> None:
+def test_v4_checkpoint_loads_and_matches_architecture() -> None:
     predictor = MonsoonPredictor(ARTIFACTS_DIR)
-    assert predictor.model_name == "MonsoonVerse-LocalResNet-v3"
+    assert predictor.model_name == "MonsoonVerse-PhysicsUNet-v4"
     n_params = sum(p.numel() for p in predictor.model.parameters())
-    assert n_params == 313_030
+    assert n_params == 351_414
     assert predictor.log1p_tp is False
 
 

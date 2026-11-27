@@ -1,0 +1,107 @@
+{
+  "model_name": "MonsoonVerse-exp4_horizon_consistency",
+  "params": 351414,
+  "ckpt_sha256": "0d478343b98c322fb1ee566f00695cf3e1f6fdc56a1eb7f3e93b4ba62c11421e",
+  "train_time_sec": 1788.96,
+  "cli_args": {
+    "name": "exp4_horizon_consistency",
+    "nc": "C:\\Hackathons\\climate-data\\india_climate_train.nc",
+    "backbone": "unet",
+    "hidden_dim": 48,
+    "dilations": "1,2,2,1",
+    "mid_dilation": 2,
+    "physics_version": 1,
+    "use_anom_decay": false,
+    "epochs_s1": 0,
+    "epochs_s2": 0,
+    "epochs_s3": 6,
+    "s2_horizon": 8,
+    "s3_horizon": 14,
+    "s2_stride": 3,
+    "s3_stride": 4,
+    "lr": 0.0015,
+    "s3_lr": 0.00025,
+    "batch_size": 128,
+    "huber_beta": 0.75,
+    "grad_weight": 0.14,
+    "var_weight": 0.08,
+    "drift_weight": 0.15,
+    "s3_drift_weight": 0.28,
+    "csi_weight": 0.08,
+    "temp_diff_weight": 0.06,
+    "heavy_rain_boost": 2.2,
+    "front_weight": 2.2,
+    "front_tau": 4.0,
+    "hist_shift_prob": 0.15,
+    "anchor_s1_weight": 0.2,
+    "init_ckpt": "experiments\\v4_baseline_backup\\artifacts\\model.pt",
+    "threads": 12,
+    "seed": 42
+  },
+  "model_config": {
+    "arch": "physics_net",
+    "t_in": 3,
+    "n_dyn": 6,
+    "n_static": 2,
+    "n_time": 2,
+    "n_coord": 2,
+    "hidden_dim": 48,
+    "dilations": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "k_harm": 4,
+    "backbone": "unet",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": false,
+    "mid_dilation": 2,
+    "physics_version": 1
+  },
+  "stage1": null,
+  "stage2": null,
+  "stage3": {
+    "best_val_loss": 0.25274185156722445,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.21410318829479189,
+        "val_loss": 0.2552645202710539,
+        "sec": 283.99
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.2116874065441059,
+        "val_loss": 0.2545331721525312,
+        "sec": 280.82
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.21039250626134662,
+        "val_loss": 0.2546247484544331,
+        "sec": 311.56
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.209955623065221,
+        "val_loss": 0.2536180878533479,
+        "sec": 308.49
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.2095122791793999,
+        "val_loss": 0.25274185156722445,
+        "sec": 301.93
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.20897600203098002,
+        "val_loss": 0.2530567990187322,
+        "sec": 300.43
+      }
+    ]
+  }
+}

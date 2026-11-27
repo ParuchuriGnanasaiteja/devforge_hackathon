@@ -1,0 +1,214 @@
+{
+  "model_name": "MonsoonVerse-exp5_wider_front_s3",
+  "params": 610638,
+  "ckpt_sha256": "653ef4e256d6ea49a57b8bdfe1422fad440c358a8993d961ff0f9a024d9f24d9",
+  "train_time_sec": 4332.91,
+  "cli_args": {
+    "name": "exp5_wider_front_s3",
+    "nc": "C:\\Hackathons\\climate-data\\india_climate_train.nc",
+    "backbone": "unet",
+    "hidden_dim": 64,
+    "dilations": "1,2,2,1",
+    "mid_dilation": 2,
+    "physics_version": 1,
+    "use_physics_features": true,
+    "use_anom_decay": false,
+    "epochs_s1": 10,
+    "epochs_s2": 7,
+    "epochs_s3": 5,
+    "s2_horizon": 8,
+    "s3_horizon": 8,
+    "s2_stride": 3,
+    "s3_stride": 3,
+    "lr": 0.0015,
+    "s3_lr": 0.00025,
+    "batch_size": 128,
+    "huber_beta": 1.0,
+    "channel_weights": "1.15,1.35,1.15,1.15,1,1.05",
+    "grad_weight": 0.14,
+    "var_weight": 0.08,
+    "drift_weight": 0.15,
+    "s3_drift_weight": 0.25,
+    "csi_weight": 0.08,
+    "temp_diff_weight": 0.05,
+    "heavy_rain_boost": 2.2,
+    "front_weight": 1.6,
+    "front_tau": 3.5,
+    "hist_shift_prob": 0.25,
+    "hist_lag_jitter": 0.12,
+    "anchor_s1_weight": 0.15,
+    "init_ckpt": null,
+    "threads": 14,
+    "seed": 42
+  },
+  "model_config": {
+    "arch": "physics_net",
+    "t_in": 3,
+    "n_dyn": 6,
+    "n_static": 2,
+    "n_time": 2,
+    "n_coord": 2,
+    "hidden_dim": 64,
+    "dilations": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "k_harm": 4,
+    "backbone": "unet",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": false,
+    "mid_dilation": 2,
+    "physics_version": 1
+  },
+  "stage1": {
+    "best_val_loss": 0.12375029266535581,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.14303570666541793,
+        "val_loss": 0.1498477321404677,
+        "sec": 63.18
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.12813713108431804,
+        "val_loss": 0.14061283623124218,
+        "sec": 62.43
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.1219971692997571,
+        "val_loss": 0.1364815186013232,
+        "sec": 67.29
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.11814428834065999,
+        "val_loss": 0.1326912353326986,
+        "sec": 73.16
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.11509517382949455,
+        "val_loss": 0.13058937987783453,
+        "sec": 73.37
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.11301565308549089,
+        "val_loss": 0.12909527466847345,
+        "sec": 73.23
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.11078223984807593,
+        "val_loss": 0.1269507660315587,
+        "sec": 73.08
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.10921559525407068,
+        "val_loss": 0.12532081536866807,
+        "sec": 73.42
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.10789503659559711,
+        "val_loss": 0.12433772092009639,
+        "sec": 73.84
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.10703536739632419,
+        "val_loss": 0.12375029266535581,
+        "sec": 72.98
+      }
+    ]
+  },
+  "stage2": {
+    "best_val_loss": 0.21320550724925835,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.21406056601564372,
+        "val_loss": 0.22704374307913405,
+        "sec": 209.46
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.20324309305116756,
+        "val_loss": 0.21808379888534546,
+        "sec": 206.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.19864177622935045,
+        "val_loss": 0.21742409090530823,
+        "sec": 310.36
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.19563378000481732,
+        "val_loss": 0.2146005146978307,
+        "sec": 445.52
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.19458176986045125,
+        "val_loss": 0.21560832697326218,
+        "sec": 808.2
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.19343444758957712,
+        "val_loss": 0.21542256476968155,
+        "sec": 182.08
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.1926654384512857,
+        "val_loss": 0.21320550724925835,
+        "sec": 208.22
+      }
+    ]
+  },
+  "stage3": {
+    "best_val_loss": 0.21514368347854534,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.18866975688044998,
+        "val_loss": 0.21961354275709366,
+        "sec": 250.58
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.18509113061938126,
+        "val_loss": 0.2173631970318521,
+        "sec": 252.97
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.1833856729642415,
+        "val_loss": 0.21535328951861354,
+        "sec": 259.13
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.18236788791807157,
+        "val_loss": 0.21514368347854534,
+        "sec": 247.3
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.18193595083578562,
+        "val_loss": 0.2155062343569712,
+        "sec": 244.91
+      }
+    ]
+  }
+}

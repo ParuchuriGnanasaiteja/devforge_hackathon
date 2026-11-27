@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #050b16;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.06), transparent 40%);
+  min-height: 100vh;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #071020;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3358;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2b4a7c;
+}
+
+/* Dark meteorological Leaflet container styling */
+.monsoon-leaflet-container {
+  background: #040b18 !important;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.monsoon-leaflet-container .leaflet-control-attribution {
+  background: rgba(5, 11, 22, 0.82) !important;
+  color: #94a3b8 !important;
+  border-top-left-radius: 6px;
+  border-top: 1px solid rgba(30, 58, 95, 0.7);
+  border-left: 1px solid rgba(30, 58, 95, 0.7);
+  font-size: 10px !important;
+  padding: 2px 7px !important;
+}
+
+.monsoon-leaflet-container .leaflet-control-attribution a {
+  color: #67e8f9 !important;
+  text-decoration: none;
+}
+
+.monsoon-leaflet-container .leaflet-control-attribution a:hover {
+  text-decoration: underline;
+}

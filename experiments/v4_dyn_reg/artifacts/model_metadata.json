@@ -1,0 +1,89 @@
+{
+  "model_name": "MonsoonVerse-v4_dyn_reg",
+  "params": 351414,
+  "train_time_sec": 651.96,
+  "cli_args": {
+    "name": "v4_dyn_reg",
+    "nc": "data/india_climate_train.nc",
+    "backbone": "unet",
+    "hidden_dim": 48,
+    "dilations": "1,2,2,1",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": false,
+    "epochs_s1": 0,
+    "epochs_s2": 5,
+    "epochs_s3": 0,
+    "lr": 0.0015,
+    "batch_size": 128,
+    "grad_weight": 0.14,
+    "var_weight": 0.08,
+    "drift_weight": 0.15,
+    "csi_weight": 0.06,
+    "temp_diff_weight": 0.04,
+    "heavy_rain_boost": 2.2,
+    "dyn_reg_weight": 1.5,
+    "init_ckpt": "experiments\\v4_multiscale_unet\\artifacts\\model.pt",
+    "threads": 12,
+    "seed": 42
+  },
+  "model_config": {
+    "arch": "physics_net",
+    "t_in": 3,
+    "n_dyn": 6,
+    "n_static": 2,
+    "n_time": 2,
+    "n_coord": 2,
+    "hidden_dim": 48,
+    "dilations": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "k_harm": 4,
+    "backbone": "unet",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": false
+  },
+  "stage1": null,
+  "stage2": {
+    "best_val_loss": 0.23573906929908453,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.4075632497333133,
+        "val_loss": 0.23741303285375176,
+        "sec": 132.01
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.31074835079682767,
+        "val_loss": 0.2526998234240346,
+        "sec": 129.54
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2883824966173543,
+        "val_loss": 0.23852756378314308,
+        "sec": 126.04
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2664929638017486,
+        "val_loss": 0.23573906929908453,
+        "sec": 127.19
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.26873423669996066,
+        "val_loss": 0.23988642410618635,
+        "sec": 134.55
+      }
+    ]
+  },
+  "stage3": null
+}

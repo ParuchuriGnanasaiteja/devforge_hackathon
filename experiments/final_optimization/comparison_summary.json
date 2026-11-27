@@ -1,0 +1,509 @@
+{
+  "baseline_sha256": "335246960b2f87c496df54ac1cd3b9d88ae3440ce84f1869e037f10602bf0281",
+  "experiments": {
+    "exp1_v4_repro": {
+      "description": "V4 Baseline reproduction (`MonsoonVerse-PhysicsUNet-v4`, hidden=48, mid_dil=2, physics=v1)",
+      "model_name": "MonsoonVerse-PhysicsUNet-v4",
+      "params": 351414,
+      "ckpt_kb": 1627.0,
+      "valid": true,
+      "score_13w_70": 67.1532,
+      "score_52w_70": 67.1532,
+      "rmse_pts_30": 29.1725,
+      "csi_pts_15": 15.0,
+      "anti_blur_10": 10.0,
+      "causality_13w_15": 12.9808,
+      "causality_52w_15": 12.9808,
+      "mean_ss_148": 0.11669,
+      "mean_csi_skill_148": 0.1221,
+      "lead_mean_ss_best": {
+        "d1": 0.23361,
+        "d4": 0.09017,
+        "d8": 0.02628,
+        "d10": 0.01306,
+        "d14": -0.00762
+      },
+      "lead_csi": {
+        "d1": 0.54284,
+        "d4": 0.38674,
+        "d8": 0.28709,
+        "d10": 0.30566,
+        "d14": 0.33149
+      },
+      "d8_t2m_ss": 0.02425,
+      "d8_var_ratio": [
+        1.015,
+        1.037,
+        0.869,
+        0.875,
+        0.975,
+        0.913
+      ],
+      "warm_13w_prop_pct": 92.31,
+      "warm_52w_prop_pct": 88.46,
+      "stall_13w_prop_pct": 0.0,
+      "stall_52w_prop_pct": 3.85,
+      "null_consistent_pct": 100.0,
+      "temporal_subsets": {
+        "val_2020": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0107,
+          "warm_prop_pct": 92.3
+        },
+        "val_2021": {
+          "rmse_pts_30": 27.67,
+          "d14_ss": -0.0052,
+          "warm_prop_pct": 84.6
+        },
+        "half_even_26w": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0094,
+          "warm_prop_pct": 88.5
+        },
+        "half_odd_26w": {
+          "rmse_pts_30": 27.76,
+          "d14_ss": -0.0057,
+          "warm_prop_pct": 88.5
+        }
+      },
+      "pure_cpu_bench_4threads": {
+        "inf10_mean_ms": 43.29,
+        "inf10_p95_ms": 51.92,
+        "inf14_mean_ms": 61.95,
+        "inf_rss_mb": 226.0
+      }
+    },
+    "exp2_phys_mfc": {
+      "description": "Improved local wind-moisture advection & moisture flux convergence (`physics_version=2`, 13 local primitives)",
+      "model_name": "MonsoonVerse-exp2_phys_mfc",
+      "params": 353574,
+      "ckpt_kb": 1635.7,
+      "valid": true,
+      "score_13w_70": 65.4479,
+      "score_52w_70": 65.5921,
+      "rmse_pts_30": 27.7556,
+      "csi_pts_15": 15.0,
+      "anti_blur_10": 10.0,
+      "causality_13w_15": 12.6923,
+      "causality_52w_15": 12.8365,
+      "mean_ss_148": 0.111022,
+      "mean_csi_skill_148": 0.123706,
+      "lead_mean_ss_best": {
+        "d1": 0.22908,
+        "d4": 0.08302,
+        "d8": 0.02097,
+        "d10": 0.00494,
+        "d14": -0.0142
+      },
+      "lead_csi": {
+        "d1": 0.54319,
+        "d4": 0.38999,
+        "d8": 0.28681,
+        "d10": 0.3034,
+        "d14": 0.3242
+      },
+      "d8_t2m_ss": 0.01185,
+      "d8_var_ratio": [
+        1.016,
+        1.07,
+        0.885,
+        0.9,
+        1.005,
+        0.91
+      ],
+      "warm_13w_prop_pct": 69.23,
+      "warm_52w_prop_pct": 80.77,
+      "stall_13w_prop_pct": 7.69,
+      "stall_52w_prop_pct": 3.85,
+      "null_consistent_pct": 100.0,
+      "temporal_subsets": {
+        "val_2020": {
+          "rmse_pts_30": 28.45,
+          "d14_ss": -0.015,
+          "warm_prop_pct": 76.9
+        },
+        "val_2021": {
+          "rmse_pts_30": 26.94,
+          "d14_ss": -0.0138,
+          "warm_prop_pct": 84.6
+        },
+        "half_even_26w": {
+          "rmse_pts_30": 28.57,
+          "d14_ss": -0.022,
+          "warm_prop_pct": 76.9
+        },
+        "half_odd_26w": {
+          "rmse_pts_30": 26.7,
+          "d14_ss": -0.0067,
+          "warm_prop_pct": 84.6
+        }
+      },
+      "pure_cpu_bench_4threads": {
+        "inf10_mean_ms": 43.46,
+        "inf10_p95_ms": 52.43,
+        "inf14_mean_ms": 61.85,
+        "inf_rss_mb": 225.4
+      }
+    },
+    "exp3_mid1_regimeshift": {
+      "description": "Multiscale localization adjustment (`mid_dilation=1` in 16x18 bottleneck, `physics_version=1`)",
+      "model_name": "MonsoonVerse-exp3_mid1_regimeshift",
+      "params": 351414,
+      "ckpt_kb": 1627.0,
+      "valid": true,
+      "score_13w_70": 64.4722,
+      "score_52w_70": 64.5804,
+      "rmse_pts_30": 26.7799,
+      "csi_pts_15": 15.0,
+      "anti_blur_10": 10.0,
+      "causality_13w_15": 12.6923,
+      "causality_52w_15": 12.8005,
+      "mean_ss_148": 0.10712,
+      "mean_csi_skill_148": 0.109742,
+      "lead_mean_ss_best": {
+        "d1": 0.21902,
+        "d4": 0.07917,
+        "d8": 0.02317,
+        "d10": 0.00932,
+        "d14": -0.01745
+      },
+      "lead_csi": {
+        "d1": 0.53384,
+        "d4": 0.37339,
+        "d8": 0.28575,
+        "d10": 0.30217,
+        "d14": 0.32391
+      },
+      "d8_t2m_ss": -0.00584,
+      "d8_var_ratio": [
+        0.993,
+        1.007,
+        0.823,
+        0.816,
+        0.965,
+        0.884
+      ],
+      "warm_13w_prop_pct": 76.92,
+      "warm_52w_prop_pct": 80.77,
+      "stall_13w_prop_pct": 0.0,
+      "stall_52w_prop_pct": 1.92,
+      "null_consistent_pct": 100.0,
+      "temporal_subsets": {
+        "val_2020": {
+          "rmse_pts_30": 27.87,
+          "d14_ss": -0.0221,
+          "warm_prop_pct": 80.8
+        },
+        "val_2021": {
+          "rmse_pts_30": 25.5,
+          "d14_ss": -0.0136,
+          "warm_prop_pct": 80.8
+        },
+        "half_even_26w": {
+          "rmse_pts_30": 27.31,
+          "d14_ss": -0.022,
+          "warm_prop_pct": 76.9
+        },
+        "half_odd_26w": {
+          "rmse_pts_30": 25.98,
+          "d14_ss": -0.013,
+          "warm_prop_pct": 84.6
+        }
+      },
+      "pure_cpu_bench_4threads": {
+        "inf10_mean_ms": 39.29,
+        "inf10_p95_ms": 45.28,
+        "inf14_mean_ms": 58.93,
+        "inf_rss_mb": 225.6
+      }
+    },
+    "exp4_horizon_consistency": {
+      "description": "Long-horizon `H=14` refinement warm-started from V4 (`front_weight=2.2`, `anchor_s1=0.20`, `huber_beta=0.75`, `drift=0.28`)",
+      "model_name": "MonsoonVerse-exp4_horizon_consistency",
+      "params": 351414,
+      "ckpt_kb": 1627.0,
+      "valid": true,
+      "score_13w_70": 67.0045,
+      "score_52w_70": 67.0767,
+      "rmse_pts_30": 29.168,
+      "csi_pts_15": 15.0,
+      "anti_blur_10": 10.0,
+      "causality_13w_15": 12.8365,
+      "causality_52w_15": 12.9087,
+      "mean_ss_148": 0.116672,
+      "mean_csi_skill_148": 0.120977,
+      "lead_mean_ss_best": {
+        "d1": 0.2361,
+        "d4": 0.08848,
+        "d8": 0.02543,
+        "d10": 0.0117,
+        "d14": -0.00826
+      },
+      "lead_csi": {
+        "d1": 0.54421,
+        "d4": 0.38656,
+        "d8": 0.28277,
+        "d10": 0.30259,
+        "d14": 0.33255
+      },
+      "d8_t2m_ss": 0.02484,
+      "d8_var_ratio": [
+        1.03,
+        0.975,
+        0.853,
+        0.876,
+        0.986,
+        0.918
+      ],
+      "warm_13w_prop_pct": 84.62,
+      "warm_52w_prop_pct": 86.54,
+      "stall_13w_prop_pct": 0.0,
+      "stall_52w_prop_pct": 1.92,
+      "null_consistent_pct": 100.0,
+      "temporal_subsets": {
+        "val_2020": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0106,
+          "warm_prop_pct": 88.5
+        },
+        "val_2021": {
+          "rmse_pts_30": 27.95,
+          "d14_ss": -0.0064,
+          "warm_prop_pct": 84.6
+        },
+        "half_even_26w": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0131,
+          "warm_prop_pct": 84.6
+        },
+        "half_odd_26w": {
+          "rmse_pts_30": 27.8,
+          "d14_ss": -0.0036,
+          "warm_prop_pct": 88.5
+        }
+      },
+      "pure_cpu_bench_4threads": {
+        "inf10_mean_ms": 41.92,
+        "inf10_p95_ms": 50.22,
+        "inf14_mean_ms": 55.0,
+        "inf_rss_mb": 225.1
+      }
+    },
+    "exp5_wider_front_s3": {
+      "description": "Combined wider UNet (`hidden_dim=64`, `mid_dil=2`) + front-weighted loss (`1.6`) + `anchor_s1=0.15` + `hist_lag_jitter=0.12`",
+      "model_name": "MonsoonVerse-exp5_wider_front_s3",
+      "params": 610638,
+      "ckpt_kb": 2639.4,
+      "valid": true,
+      "score_13w_70": 66.6334,
+      "score_52w_70": 66.7777,
+      "rmse_pts_30": 29.2296,
+      "csi_pts_15": 15.0,
+      "anti_blur_10": 10.0,
+      "causality_13w_15": 12.4038,
+      "causality_52w_15": 12.5481,
+      "mean_ss_148": 0.116918,
+      "mean_csi_skill_148": 0.121606,
+      "lead_mean_ss_best": {
+        "d1": 0.24384,
+        "d4": 0.08907,
+        "d8": 0.01785,
+        "d10": 0.00725,
+        "d14": -0.00721
+      },
+      "lead_csi": {
+        "d1": 0.54508,
+        "d4": 0.38696,
+        "d8": 0.28256,
+        "d10": 0.30067,
+        "d14": 0.32824
+      },
+      "d8_t2m_ss": 0.01972,
+      "d8_var_ratio": [
+        1.011,
+        1.36,
+        0.93,
+        0.896,
+        1.026,
+        0.93
+      ],
+      "warm_13w_prop_pct": 53.85,
+      "warm_52w_prop_pct": 63.46,
+      "stall_13w_prop_pct": 7.69,
+      "stall_52w_prop_pct": 5.77,
+      "null_consistent_pct": 100.0,
+      "temporal_subsets": {
+        "val_2020": {
+          "rmse_pts_30": 29.69,
+          "d14_ss": -0.0126,
+          "warm_prop_pct": 57.7
+        },
+        "val_2021": {
+          "rmse_pts_30": 28.61,
+          "d14_ss": -0.003,
+          "warm_prop_pct": 69.2
+        },
+        "half_even_26w": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0119,
+          "warm_prop_pct": 57.7
+        },
+        "half_odd_26w": {
+          "rmse_pts_30": 27.16,
+          "d14_ss": -0.0029,
+          "warm_prop_pct": 69.2
+        }
+      },
+      "pure_cpu_bench_4threads": {
+        "inf10_mean_ms": 50.24,
+        "inf10_p95_ms": 65.38,
+        "inf14_mean_ms": 65.78,
+        "inf_rss_mb": 226.8
+      }
+    },
+    "exp6_v4_s3_balanced": {
+      "description": "Fast balanced Stage-3 refinement on V4 (`H=8`, `front_weight=1.35`, `anchor_s1=0.08`, channel weights, `hist_shift=0.25`)",
+      "model_name": "MonsoonVerse-exp6_v4_s3_balanced",
+      "params": 351414,
+      "ckpt_kb": 1627.0,
+      "valid": true,
+      "score_13w_70": 67.4541,
+      "score_52w_70": 67.5623,
+      "rmse_pts_30": 29.6176,
+      "csi_pts_15": 15.0,
+      "anti_blur_10": 10.0,
+      "causality_13w_15": 12.8365,
+      "causality_52w_15": 12.9447,
+      "mean_ss_148": 0.11847,
+      "mean_csi_skill_148": 0.121295,
+      "lead_mean_ss_best": {
+        "d1": 0.23687,
+        "d4": 0.09429,
+        "d8": 0.02425,
+        "d10": 0.01103,
+        "d14": -0.01021
+      },
+      "lead_csi": {
+        "d1": 0.54162,
+        "d4": 0.38709,
+        "d8": 0.2866,
+        "d10": 0.30874,
+        "d14": 0.32979
+      },
+      "d8_t2m_ss": 0.02704,
+      "d8_var_ratio": [
+        1.025,
+        1.201,
+        0.884,
+        0.883,
+        1.002,
+        0.927
+      ],
+      "warm_13w_prop_pct": 84.62,
+      "warm_52w_prop_pct": 86.54,
+      "stall_13w_prop_pct": 0.0,
+      "stall_52w_prop_pct": 3.85,
+      "null_consistent_pct": 100.0,
+      "temporal_subsets": {
+        "val_2020": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0163,
+          "warm_prop_pct": 88.5
+        },
+        "val_2021": {
+          "rmse_pts_30": 28.3,
+          "d14_ss": -0.0053,
+          "warm_prop_pct": 84.6
+        },
+        "half_even_26w": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0111,
+          "warm_prop_pct": 84.6
+        },
+        "half_odd_26w": {
+          "rmse_pts_30": 28.15,
+          "d14_ss": -0.0093,
+          "warm_prop_pct": 88.5
+        }
+      },
+      "pure_cpu_bench_4threads": {
+        "inf10_mean_ms": 43.45,
+        "inf10_p95_ms": 52.58,
+        "inf14_mean_ms": 70.06,
+        "inf_rss_mb": 225.5
+      }
+    },
+    "exp7_swa_a50": {
+      "description": "Weight-space SWA interpolation (`0.5 * V4 + 0.5 * exp6`, same `351,414`-param architecture)",
+      "model_name": "MonsoonVerse-exp7_swa_a50",
+      "params": 351414,
+      "ckpt_kb": 1625.6,
+      "valid": true,
+      "score_13w_70": 67.3335,
+      "score_52w_70": 67.4417,
+      "rmse_pts_30": 29.4969,
+      "csi_pts_15": 15.0,
+      "anti_blur_10": 10.0,
+      "causality_13w_15": 12.8365,
+      "causality_52w_15": 12.9447,
+      "mean_ss_148": 0.117988,
+      "mean_csi_skill_148": 0.122348,
+      "lead_mean_ss_best": {
+        "d1": 0.23554,
+        "d4": 0.09258,
+        "d8": 0.02584,
+        "d10": 0.01273,
+        "d14": -0.00815
+      },
+      "lead_csi": {
+        "d1": 0.54193,
+        "d4": 0.38853,
+        "d8": 0.28703,
+        "d10": 0.30772,
+        "d14": 0.32974
+      },
+      "d8_t2m_ss": 0.0264,
+      "d8_var_ratio": [
+        1.019,
+        1.114,
+        0.875,
+        0.878,
+        0.988,
+        0.92
+      ],
+      "warm_13w_prop_pct": 84.62,
+      "warm_52w_prop_pct": 86.54,
+      "stall_13w_prop_pct": 0.0,
+      "stall_52w_prop_pct": 3.85,
+      "null_consistent_pct": 100.0,
+      "temporal_subsets": {
+        "val_2020": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0127,
+          "warm_prop_pct": 88.5
+        },
+        "val_2021": {
+          "rmse_pts_30": 28.08,
+          "d14_ss": -0.0045,
+          "warm_prop_pct": 84.6
+        },
+        "half_even_26w": {
+          "rmse_pts_30": 30.0,
+          "d14_ss": -0.0093,
+          "warm_prop_pct": 84.6
+        },
+        "half_odd_26w": {
+          "rmse_pts_30": 28.08,
+          "d14_ss": -0.0069,
+          "warm_prop_pct": 88.5
+        }
+      },
+      "pure_cpu_bench_4threads": {
+        "inf10_mean_ms": 40.0,
+        "inf10_p95_ms": 51.47,
+        "inf14_mean_ms": 54.12,
+        "inf_rss_mb": 225.7
+      }
+    }
+  }
+}

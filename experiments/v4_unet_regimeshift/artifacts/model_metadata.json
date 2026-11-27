@@ -1,0 +1,92 @@
+{
+  "model_name": "MonsoonVerse-v4_unet_regimeshift",
+  "params": 351414,
+  "train_time_sec": 757.06,
+  "cli_args": {
+    "name": "v4_unet_regimeshift",
+    "nc": "data/india_climate_train.nc",
+    "backbone": "unet",
+    "hidden_dim": 48,
+    "dilations": "1,2,2,1",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": false,
+    "mid_dilation": 2,
+    "epochs_s1": 0,
+    "epochs_s2": 5,
+    "epochs_s3": 0,
+    "lr": 0.0006,
+    "batch_size": 128,
+    "grad_weight": 0.14,
+    "var_weight": 0.08,
+    "drift_weight": 0.22,
+    "csi_weight": 0.06,
+    "temp_diff_weight": 0.04,
+    "heavy_rain_boost": 2.2,
+    "dyn_reg_weight": 0.0,
+    "hist_shift_prob": 0.25,
+    "init_ckpt": "experiments\\v4_multiscale_unet\\artifacts\\model.pt",
+    "threads": 12,
+    "seed": 42
+  },
+  "model_config": {
+    "arch": "physics_net",
+    "t_in": 3,
+    "n_dyn": 6,
+    "n_static": 2,
+    "n_time": 2,
+    "n_coord": 2,
+    "hidden_dim": 48,
+    "dilations": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "k_harm": 4,
+    "backbone": "unet",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": false,
+    "mid_dilation": 2
+  },
+  "stage1": null,
+  "stage2": {
+    "best_val_loss": 0.20188461843862573,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.18857933015236145,
+        "val_loss": 0.20490809409450197,
+        "sec": 136.24
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.18606417405853806,
+        "val_loss": 0.20340283023371242,
+        "sec": 135.3
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.18498171964845223,
+        "val_loss": 0.20284682870900483,
+        "sec": 139.72
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.18448294306023724,
+        "val_loss": 0.20237613132385793,
+        "sec": 148.44
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.18395099830182776,
+        "val_loss": 0.20188461843862573,
+        "sec": 195.56
+      }
+    ]
+  },
+  "stage3": null
+}

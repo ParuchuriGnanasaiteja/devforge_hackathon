@@ -1,0 +1,89 @@
+{
+  "model_name": "MonsoonVerse-v4_multihorizon_14d",
+  "params": 351414,
+  "train_time_sec": 3391.09,
+  "cli_args": {
+    "name": "v4_multihorizon_14d",
+    "nc": "data/india_climate_train.nc",
+    "backbone": "unet",
+    "hidden_dim": 48,
+    "dilations": "1,2,2,1",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": false,
+    "epochs_s1": 0,
+    "epochs_s2": 0,
+    "epochs_s3": 5,
+    "lr": 0.0015,
+    "batch_size": 128,
+    "grad_weight": 0.14,
+    "var_weight": 0.08,
+    "drift_weight": 0.15,
+    "csi_weight": 0.06,
+    "temp_diff_weight": 0.04,
+    "heavy_rain_boost": 2.2,
+    "dyn_reg_weight": 0.0,
+    "init_ckpt": "experiments\\v4_multiscale_unet\\artifacts\\model.pt",
+    "threads": 12,
+    "seed": 42
+  },
+  "model_config": {
+    "arch": "physics_net",
+    "t_in": 3,
+    "n_dyn": 6,
+    "n_static": 2,
+    "n_time": 2,
+    "n_coord": 2,
+    "hidden_dim": 48,
+    "dilations": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "k_harm": 4,
+    "backbone": "unet",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": false
+  },
+  "stage1": null,
+  "stage2": null,
+  "stage3": {
+    "best_val_loss": 0.21789656193939955,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.20132569334753478,
+        "val_loss": 0.21935878214719412,
+        "sec": 275.49
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.19928945986807947,
+        "val_loss": 0.21994540981062644,
+        "sec": 251.63
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.19794549613727525,
+        "val_loss": 0.21794663182088544,
+        "sec": 235.54
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.19720425177961998,
+        "val_loss": 0.21814799777694516,
+        "sec": 2448.42
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.1969544796881497,
+        "val_loss": 0.21789656193939955,
+        "sec": 177.92
+      }
+    ]
+  }
+}

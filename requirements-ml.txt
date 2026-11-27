@@ -1,4 +1,4 @@
-# ML, Data Pipeline, Evaluation & Inference Dependencies (MonsoonVerse-LocalResNet-v3)
+# ML, Data Pipeline, Evaluation & Inference Dependencies (MonsoonVerse-PhysicsUNet-v4)
 torch>=2.2
 numpy>=1.26
 scipy>=1.11
@@ -8,3 +8,6 @@ netCDF4>=1.6
 scikit-learn>=1.4
 requests>=2.31
 pytest>=8.0
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.0

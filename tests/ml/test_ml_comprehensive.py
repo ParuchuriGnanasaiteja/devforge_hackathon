@@ -18,7 +18,7 @@ from ml.inference import MonsoonPredictor, advance_doy_sincos
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 ARTIFACTS_DIR = REPO_ROOT / "artifacts"
-DEFAULT_DATASET_PATH = Path(os.environ.get("MONSOONVERSE_DATASET_PATH", "/home/gnanasaiteja/monsoon_data/india_climate_train.nc"))
+DEFAULT_DATASET_PATH = Path(os.environ.get("MONSOONVERSE_DATASET_PATH", str(REPO_ROOT / "data/india_climate_train.nc")))
 
 NC, NLAT, NLON, T_IN = 6, 32, 36, 3
 

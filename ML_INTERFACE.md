@@ -1,12 +1,12 @@
-# MonsoonVerse ML Inference Interface (`ML -> Backend` Contract)
+# MonsoonVerse ML Inference Interface (`ML -> Backend / API` Contract)
 
-This document specifies the exact contract that the future backend in this repository must use to load and execute the already-verified **MonsoonVerse-LocalResNet-v3** forecasting model (`ml/inference.py`).
+This document specifies the interface contract used by [serve.py](serve.py) and `ml/inference.py` to load and run the active **`MonsoonVerse-PhysicsUNet-v4`** forecasting model.
 
 ---
 
 ## 1. Initialization (Startup / Lifespan Only)
 
-Load `MonsoonPredictor` **once** at server startup (before reporting `/health` ready), never inside a per-request handler:
+Load `MonsoonPredictor` **once** during FastAPI startup (`lifespan`), never inside a per-request handler:
 
 ```python
 from pathlib import Path
@@ -18,33 +18,40 @@ predictor = MonsoonPredictor(artifacts_dir=Path(__file__).resolve().parent / "ar
 ### Required Bundled Artifacts (`artifacts/`)
 | File | Purpose | Shape / Contents |
 |---|---|---|
-| `artifacts/model.pt` | Trained `MonsoonVerse-LocalResNet-v3` weights & config | `1,259,295` bytes (`hidden_dim=64`, `dilations=[1,2,2,1]`, `313,030` params) |
+| `artifacts/model.pt` | Trained `MonsoonVerse-PhysicsUNet-v4` weights & config | `1,666,009` bytes (`physics_net`, `unet` backbone, `hidden_dim=48`, `mid_dilation=2`, `351,414` params) |
 | `artifacts/norm_stats.json` | Train-only (`2005–2019`) normalization stats | `mean[6]`, `std[6]`, `static_mean[2]`, `static_std[2]`, `log1p_tp=false` |
 | `artifacts/static_fields.npz` | Geographic context (`land_sea_mask`, `orography_m`) | `static`: `(2, 32, 36)` `float32` |
-| `artifacts/stats.json` | Official physical channel mean/std (for evaluation/checks) | `channels[6]`, `mean[6]`, `std[6]` |
+| `artifacts/stats.json` | Physical channel mean/std (evaluation/checks) | `channels[6]`, `mean[6]`, `std[6]` |
 
-`MonsoonPredictor.__init__` automatically caps PyTorch intra-op threads (`<= 4`) for 4-CPU offline deployment, loads `static_fields.npz`, builds the `[-1, 1]` lat/lon coordinate grid, sets `model.eval()`, and exposes:
-- `predictor.model_name` -> `"MonsoonVerse-LocalResNet-v3"`
+`MonsoonPredictor.__init__` automatically caps PyTorch intra-op threads (`<= 4`) for CPU offline deployment, loads `static_fields.npz`, builds the `[-1, 1]` lat/lon coordinate grid, sets `model.eval()`, and exposes:
+- `predictor.model_name` -> `"MonsoonVerse-PhysicsUNet-v4"`
 
 ---
 
-## 2. Inference Call Signature
+## 2. FastAPI HTTP Endpoints (`serve.py`)
 
-```python
-rollout: np.ndarray = predictor.predict_rollout(
-    init_states=init_states,    # np.ndarray, shape (3, 6, 32, 36), float32, PHYSICAL units
-    doy_sincos=doy_sincos,      # Sequence[float] length 2: [sin(2π*doy/365), cos(2π*doy/365)] for init_states[-1]
-    steps=steps,                # int, forecast horizon (e.g. 1..14; scored horizon = 10)
-    perturbation=perturbation,  # None or np.ndarray shape (6, 32, 36), float32, PHYSICAL delta
-)
-# Returns: np.ndarray, shape (steps, 6, 32, 36), dtype float32, PHYSICAL units, finite
-```
+### `POST /health`
+- Returns `200`: `{"status": "ready", "model_name": "MonsoonVerse-PhysicsUNet-v4"}`
+- Returns `503`: `{"status": "error", "detail": "..."}` if artifact loading failed.
+
+### `POST /simulate`
+Request JSON fields:
+- `init_states`: shape `(3, 6, 32, 36)` in raw physical units (`nested JSON lists` or `{"b64": "<base64-f4>", "shape": [3, 6, 32, 36]}`).
+- `doy_sincos`: length-`2` array `[sin(2π*doy/365), cos(2π*doy/365)]` matching `init_states[-1]`.
+- `steps`: integer `1..14`.
+- `perturbation`: `null` (omitted) or shape `(6, 32, 36)` (`nested JSON lists` or `{"b64": ..., "shape": [6, 3, 2, 36]}`), raw physical delta.
+
+Response JSON (`200`):
+- `rollout`: shape `(steps, 6, 32, 36)` float values in physical units (`nested JSON lists`).
+- `inference_ms`: float wall-clock inference latency in milliseconds.
+
+Invalid shapes, non-finite (`NaN`/`Inf`) entries, booleans, or invalid `steps` return `422`.
 
 ---
 
 ## 3. Physical Grid, Channel Order & Units
 
-All inputs to and outputs from `predict_rollout()` are strictly in **raw physical units** (normalization and denormalization happen inside `MonsoonPredictor`):
+All inputs and outputs are strictly in **raw physical units** (normalization/denormalization and Fourier seasonal climatology decomposition occur inside `MonsoonPredictor`):
 
 - **Spatial Grid:** `(32, 36)` at `1°` centres:
   - `LAT` (axis `-2`): `6.5, 7.5, ..., 37.5°N` (index `0` = South, index `31` = North)
@@ -57,17 +64,15 @@ All inputs to and outputs from `predict_rollout()` are strictly in **raw physica
   | `2` | `u10` | 10 m eastward wind | `m/s` | finite |
   | `3` | `v10` | 10 m northward wind | `m/s` | finite |
   | `4` | `msl` | Mean sea-level pressure | `Pa` | finite |
-  | `5` | `tcwv` | Total column water vapour | `kg/m²` | finite |
+  | `5` | `tcwv` | Total column water vapour | `kg/m²` | `>= 0.0` |
 
 ---
 
 ## 4. Perturbation, Time Progression & Determinism Guarantees
 
-1. **Perturbation Semantics:** If `perturbation` is not `None`, `MonsoonPredictor` adds `perturbation` (`[6, 32, 36]`) **only to `init_states[-1]`** in physical units **before** normalizing.
+1. **Perturbation Semantics:** If `perturbation` is provided, `MonsoonPredictor` adds `perturbation` (`[6, 32, 36]`) **only to `init_states[-1]`** in physical units **before** normalizing.
    - *Warm Bay of Bengal (`8–20°N, 82–94°E`):* `+3.0 K` on `t2m` (`ch 0`), `+0.15 * init_states[-1, 5]` on `tcwv` (`ch 5`).
    - *Arabian Sea Monsoon Stall (`8–20°N, 65–75°E`):* `-0.40 * init_states[-1, 2..3]` on `u10, v10` (`ch 2, 3`).
-2. **Seasonal Encoding (`doy_sincos`):** Input `doy_sincos` corresponds to `init_states[-1]`. Inside the autoregressive loop, step `k=0` (`rollout[0]`, day `doy + 1`) uses `doy_sincos`, and each subsequent step rotates `[sin, cos]` forward by `2π / 365`.
-3. **Zero-Shock Consistency:** Because `model.eval()` and `torch.inference_mode()` are deterministic and `init_states[-1] + 0.0 == init_states[-1]`, `perturbation = zeros(6, 32, 36)` matches `perturbation = None` identically (`max |diff| == 0.0 << 1e-3 * std`).
-4. **Thread Safety & Offline Compliance:**
-   - `ml/inference.py` and `ml/model.py` import only `json`, `math`, `pathlib`, `numpy`, and `torch` (zero `xarray`, `netCDF4`, external weather APIs, or hardcoded dates) to pass `monsoon_r1.repo_scan`.
-   - Keep `ml/train.py` and `data_pipeline/` **out** of the backend `/simulate` import graph so `repo_scan` credits `training_pipeline` outside inference files.
+2. **Seasonal Encoding (`doy_sincos`):** Input `doy_sincos` corresponds to `init_states[-1]`. Step `k=0` (`rollout[0]`, day `doy + 1`) uses `doy_sincos`, and each subsequent step rotates `[sin, cos]` forward by `2π / 365`.
+3. **Zero-Shock Consistency:** `perturbation = zeros(6, 32, 36)` matches `perturbation = None` deterministically (`max |diff| == 0.0`).
+4. **Offline Compliance:** `ml/inference.py` and `ml/model.py` import only `json`, `math`, `pathlib`, `numpy`, and `torch`, keeping `ml/train.py` and `data_pipeline/` cleanly outside the `/simulate` import graph.

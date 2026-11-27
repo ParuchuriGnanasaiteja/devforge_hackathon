@@ -1,0 +1,185 @@
+{
+  "model_name": "MonsoonVerse-v4_unet_plus",
+  "params": 351420,
+  "train_time_sec": 1668.33,
+  "cli_args": {
+    "name": "v4_unet_plus",
+    "nc": "data/india_climate_train.nc",
+    "backbone": "unet",
+    "hidden_dim": 48,
+    "dilations": "1,2,2,1",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": true,
+    "mid_dilation": 1,
+    "epochs_s1": 12,
+    "epochs_s2": 8,
+    "epochs_s3": 0,
+    "lr": 0.0015,
+    "batch_size": 128,
+    "grad_weight": 0.14,
+    "var_weight": 0.08,
+    "drift_weight": 0.18,
+    "csi_weight": 0.06,
+    "temp_diff_weight": 0.04,
+    "heavy_rain_boost": 2.2,
+    "dyn_reg_weight": 0.0,
+    "init_ckpt": null,
+    "threads": 12,
+    "seed": 42
+  },
+  "model_config": {
+    "arch": "physics_net",
+    "t_in": 3,
+    "n_dyn": 6,
+    "n_static": 2,
+    "n_time": 2,
+    "n_coord": 2,
+    "hidden_dim": 48,
+    "dilations": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "k_harm": 4,
+    "backbone": "unet",
+    "use_anomaly_space": true,
+    "use_temporal_gate": true,
+    "use_physics_features": true,
+    "use_anom_decay": true,
+    "mid_dilation": 1
+  },
+  "stage1": {
+    "best_val_loss": 0.11370472659121503,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.1300547328087837,
+        "val_loss": 0.135792436671781,
+        "sec": 44.28
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.11722682585727134,
+        "val_loss": 0.12914238542645842,
+        "sec": 42.94
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.11225174241414353,
+        "val_loss": 0.12510071064417178,
+        "sec": 43.94
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.10930307308560637,
+        "val_loss": 0.12229021597694564,
+        "sec": 44.13
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.10621825067964319,
+        "val_loss": 0.1197244243307428,
+        "sec": 45.86
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.10452496109623888,
+        "val_loss": 0.11884062876413157,
+        "sec": 47.25
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.10285687561857101,
+        "val_loss": 0.11673472125779141,
+        "sec": 47.51
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.10146188251776238,
+        "val_loss": 0.11609166811455737,
+        "sec": 46.87
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.10031853957399385,
+        "val_loss": 0.1152086418408614,
+        "sec": 45.99
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.09939228541094419,
+        "val_loss": 0.11425603271185697,
+        "sec": 46.89
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.09859554214020298,
+        "val_loss": 0.11386248403853112,
+        "sec": 46.6
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.09812883991629022,
+        "val_loss": 0.11370472659121503,
+        "sec": 47.05
+      }
+    ]
+  },
+  "stage2": {
+    "best_val_loss": 0.20156098803296624,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.20392957436829168,
+        "val_loss": 0.2149688242876678,
+        "sec": 138.6
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.1932756178698171,
+        "val_loss": 0.20644535717875137,
+        "sec": 137.83
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.18806626005644858,
+        "val_loss": 0.20669774871891464,
+        "sec": 137.29
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.186289634455447,
+        "val_loss": 0.20286484662427942,
+        "sec": 139.56
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.1848102503599731,
+        "val_loss": 0.20175330365594493,
+        "sec": 138.33
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.18351232444788818,
+        "val_loss": 0.202514041570707,
+        "sec": 145.23
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.18269354754826947,
+        "val_loss": 0.20156098803296624,
+        "sec": 138.68
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.18207960717637528,
+        "val_loss": 0.20173538522601622,
+        "sec": 141.81
+      }
+    ]
+  },
+  "stage3": null
+}
